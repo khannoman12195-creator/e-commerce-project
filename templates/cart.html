@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart</title>
+</head>
+<body>
+
+<h1>My Cart</h1>
+
+{% for item in cart_items %}
+
+<h2>{{ item.product.name }}</h2>
+
+<p>Price: ₹{{ item.product.price }}</p>
+
+<p>Quantity: {{ item.quantity }}</p>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
+<h2>Total Amount: ₹{{ total }}</h2>
