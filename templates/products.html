@@ -1,22 +1,80 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Products</title>
+    <title>E-Commerce Store</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            margin:20px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        .search-box{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .card{
+            background:white;
+            width:300px;
+            padding:15px;
+            margin:15px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px lightgray;
+            display:inline-block;
+            vertical-align:top;
+        }
+
+        button{
+            background:green;
+            color:white;
+            border:none;
+            padding:10px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+
+    </style>
+
 </head>
 <body>
 
-<h1>All Products</h1>
+<h1>🛒 E-Commerce Store</h1>
+<div style="text-align:center; margin-bottom:20px;">
+
+    <a href="/cart">🛒 Cart</a> |
+
+    <a href="/orders">📦 Orders</a> |
+
+    <a href="/login">🔑 Login</a> |
+
+    <a href="/signup">👤 Signup</a> |
+
+    <a href="/add-product">➕ Add Product</a>
+
+</div>
+
+<div class="search-box">
 
 <form method="GET">
 
-    <input type="text"
-           name="search"
-           placeholder="Search Products">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Products">
 
     <select name="category">
 
         <option value="">All Categories</option>
-
         <option value="1">Electronics</option>
         <option value="2">SUV</option>
         <option value="5">Sedan</option>
@@ -32,31 +90,34 @@
 
 </form>
 
-<br>
+</div>
 
 {% for product in products %}
 
-<h2>{{ product.name }}</h2>
+<div class="card">
 
-<p>Price: ₹{{ product.price }}</p>
+    <h2>{{ product.name }}</h2>
 
-<p>Stock: {{ product.quantity }}</p>
+    <p><b>Price:</b> ₹{{ product.price }}</p>
 
-<p>{{ product.description }}</p>
+    <p><b>Stock:</b> {{ product.quantity }}</p>
 
-<form action="/add-to-cart" method="POST">
+    <p>{{ product.description }}</p>
 
-    <input type="hidden"
-           name="product_id"
-           value="{{ product.id }}">
+    <form action="/add-to-cart" method="POST">
 
-    <button type="submit">
-        Add To Cart
-    </button>
+        <input
+            type="hidden"
+            name="product_id"
+            value="{{ product.id }}">
 
-</form>
+        <button type="submit">
+            Add To Cart
+        </button>
 
-<hr>
+    </form>
+
+</div>
 
 {% endfor %}
 

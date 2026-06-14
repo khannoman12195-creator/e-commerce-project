@@ -11,26 +11,17 @@ db.init_app(app)
 with app.app_context():
     db.create_all()
 
-
 @app.route("/")
 def home():
-    return """
-    <h1>E-Commerce Project</h1>
 
-    <a href='/products'>View Products</a><br><br>
+    products = Product.query.all()
 
-    <a href='/cart'>View Cart</a><br><br>
-
-    <a href='/signup'>User Signup</a><br><br>
-
-    <a href='/login'>User Login</a><br><br>
-
-    <a href='/add-product'>Add Product</a><br><br>
-
-    <a href='/add-category'>Add Category</a>
-    """
-
-
+    return render_template(
+        "products.html",
+        products=products
+    )
+ 
+      
 # USER SIGNUP
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
